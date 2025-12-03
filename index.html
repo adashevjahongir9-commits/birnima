@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MarketPro — Single File Demo (Light / Dark)</title>
+    <style>
+        /* ========== THEME ========== */
+        :root {
+            --bg: #f4f6f8;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --accent: #0ea5a4;
+            --accent-2: #3b82f6;
+            --danger: #ef4444;
+            --success: #10b981;
+            --text: #0f172a;
+            --glass: rgba(15, 23, 36, 0.04);
+            --shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+            --radius: 10px;
+            --transition: 200ms cubic-bezier(.2, .8, .2, 1);
+        }
+
+        /* Dark theme overrides */
+        [data-theme="dark"] {
+            --bg: #071426;
+            --card: #0f1724;
+            --muted: #9aa7b2;
+            --accent: #2dd4bf;
+            --accent-2: #60a5fa;
+            --danger: #fb7185;
+            --success: #34d399;
+            --text: #e6eef6;
+            --glass: rgba(255, 255, 255, 0.03);
+            --shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+        }
+
+        /* ========== BASE ========== */
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: linear-gradient(180deg, var(--bg), rgba(0, 0, 0, 0.02));
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.25;
+            padding: 18px;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #04111a;
+            font-weight: 800;
+            box-shadow: var(--shadow);
+            transition: transform var(--transition);
+        }
+
+        .logo:hover {
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .kv {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* controls */
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .input,
+        select,
+        button {
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            background: var(--card);
+            color: var(--text);
+            transition: box-shadow var(--transition), transform var(--transition);
+        }
+
+        .input:focus {
+            outline: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .button {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: #04111a;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .small {
+            padding: 6px 8px;
+            font-size: 13px;
+        }
+
+        /* layout */
+        .row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .panel {
+            background: var(--card);
+            padding: 12px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .panel:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 40px rgba(2, 6, 23, 0.18);
+        }
+
+        /* card */
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border: 1px solid var(--glass);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.12);
+        }
+
+        .thumb {
+            height: 160px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.01));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--muted);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .card:hover .thumb {
+            transform: scale(1.04);
+            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+        }
+
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .price {
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 8px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.04);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+        .actions button {
+            border-radius: 10px;
+            padding: 8px 10px;
+            cursor: pointer;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            background: transparent;
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .actions .add {
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: #04263b;
+            font-weight: 700;
+            border: none;
+        }
+
+        .actions .view {
+            background: transparent;
+            color: var(--muted);
+        }
+
+        .actions button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(2, 6, 23, 0.08);
+        }
+
+        /* cart */
+        .side {
+            width: 320px;
+            min-width: 260px;
+        }
+
+        .cart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 280px;
+            overflow: auto;
+            padding-right: 6px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            border-radius: 8px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+            border: 1px solid var(--glass);
+        }
+
+        .cart-actions button {
+            background: transparent;
+            border: 1px solid var(--glass);
+            padding: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* footer controls */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        /* modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(2, 6, 23, 0.5);
+            z-index: 80;
+        }
+
+        .modal {
+            width: 720px;
+            max-width: 95%;
+            background: var(--card);
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 30px 80px rgba(2, 6, 23, 0.6);
+        }
+
+        /* admin badge + hover micro interactions */
+        .admin-badge {
+            background: var(--text);
+            color: var(--card);
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .logo:active,
+        button:active {
+            transform: translateY(-1px) scale(0.995);
+        }
+
+        /* responsive */
+        @media(max-width:980px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .row {
+                flex-direction: column;
+            }
+
+            .side {
+                width: 100%;
+            }
+        }
+
+        @media(max-width:640px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                gap: 6px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+
+        /* subtle hover for list buttons */
+        button:hover {
+            filter: brightness(1.03);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="page">
+        <header class="header">
+            <div class="brand">
+                <div class="logo">MP</div>
+                <div>
+                    <h1>MarketPro — Yagona Fayl Demo</h1>
+                    <div class="kv">Barcha funksiyalar brauzerda — demo maqsadida</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <input id="searchInput" class="input" placeholder="Qidiruv: mahsulot nomi..." />
+                <select id="categoryFilter" class="input small"></select>
+                <select id="sortSelect" class="input small">
+                    <option value="featured">Tavsiya</option>
+                    <option value="price_asc">Narx: Oshish</option>
+                    <option value="price_desc">Narx: Kamayish</option>
+                </select>
+                <button id="themeToggle" class="input small" title="Dark / Light">Dark</button>
+                <button id="cartBtn" class="button small">Savatcha (0)</button>
+                <button id="adminBtn" class="input small">Admin</button>
+            </div>
+        </header>
+
+        <main class="row">
+            <div class="col">
+                <div class="panel">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <strong>Mahsulotlar</strong>
+                        <div class="kv">Topilgan: <span id="resultsCount">0</span></div>
+                    </div>
+
+                    <div id="productGrid" class="grid"></div>
+
+                    <div class="footer">
+                        <div class="kv">MarketPro demo — backend yo'q, hamma localStorage'da</div>
+                        <div style="display:flex;gap:8px;align-items:center">
+                            <button id="prevPage" class="input small">Oldingi</button>
+                            <span id="pageInfo" class="kv">1</span>
+                            <button id="nextPage" class="input small">Keyingi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="side">
+                <div class="panel" style="margin-bottom:12px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <strong>Savatcha</strong>
+                        <div class="kv" id="cartSummary">0 mahsulot</div>
+                    </div>
+                    <div id="cartList" class="cart-list"></div>
+                    <div style="margin-top:12px;display:flex;gap:8px;justify-content:space-between">
+                        <button id="clearCart" class="input small">Tozalash</button>
+                        <button id="checkoutBtn" class="button small">Checkout</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <strong>Analytics (demo)</strong>
+                    <div style="margin-top:8px">
+                        <div class="kv">Jami buyurtmalar: <strong id="ordersCount">0</strong></div>
+                        <div class="kv">Jami daromad: <strong id="totalRevenue">0</strong> USD</div>
+                        <div class="kv">Konversiya (demo): <strong id="convRate">0</strong>%</div>
+                        <div style="margin-top:8px;display:flex;gap:8px">
+                            <button id="exportBtn" class="input small">Export JSON</button>
+                            <button id="resetDemo" class="input small">Demo reset</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <div id="modals"></div>
+
+    <script>
+        const uid = () => 'id_' + Math.random().toString(36).slice(2, 9);
+        const fmtPrice = v => Number(v).toFixed(2);
+        const $ = s => document.querySelector(s);
+        const $$ = s => Array.from(document.querySelectorAll(s));
+
+        const LS_PRODUCTS = 'mp_products_v2';
+        const LS_CART = 'mp_cart_v2';
+        const LS_ORDERS = 'mp_orders_v2';
+        const LS_THEME = 'mp_theme_v2';
+
+        let PRODUCTS = [];
+        let CART = [];
+        let ORDERS = [];
+        let PAGE = 1;
+        const PAGE_SIZE = 6;
+
+        const defaultProducts = [
+            { id: uid(), slug: "classic-sneaker", title: "Classic Sneaker", price: 59.99, category: "shoes", description: "Klassik sport ayaq kiyimi. Komfortli va chiroyli.", images: [], stock: 25 },
+            { id: uid(), slug: "wireless-headphones", title: "Wireless Headphones", price: 99.99, category: "electronics", description: "Sifatli ovoz, uzoq ishlash muddati.", images: [], stock: 12 },
+            { id: uid(), slug: "leather-wallet", title: "Leather Wallet", price: 29.50, category: "accessories", description: "Yog‘li charm hamyon, uzoq muddatga.", images: [], stock: 50 },
+            { id: uid(), slug: "smart-watch", title: "Smart Watch", price: 149.99, category: "electronics", description: "Qadam o‘lchagich, bildirishnomalar, suvga chidamli.", images: [], stock: 7 },
+            { id: uid(), slug: "running-shorts", title: "Running Shorts", price: 24.99, category: "clothing", description: "Yengil va nafas oluvchi material.", images: [], stock: 40 },
+            { id: uid(), slug: "denim-jacket", title: "Denim Jacket", price: 79.99, category: "clothing", description: "Moda kurtka, turli o‘lchamlar.", images: [], stock: 15 },
+            { id: uid(), slug: "scented-candle", title: "Scented Candle", price: 12.99, category: "home", description: "Uy uchun shirin hidli sham.", images: [], stock: 80 },
+            { id: uid(), slug: "gaming-mouse", title: "Gaming Mouse", price: 49.99, category: "electronics", description: "Ergonomik, yuqori aniqlik.", images: [], stock: 20 }
+        ];
+
+        function loadProducts() { try { const r = localStorage.getItem(LS_PRODUCTS); if (!r) { localStorage.setItem(LS_PRODUCTS, JSON.stringify(defaultProducts)); return defaultProducts.slice(); } return JSON.parse(r); } catch (e) { localStorage.setItem(LS_PRODUCTS, JSON.stringify(defaultProducts)); return defaultProducts.slice(); } }
+        function saveProducts(arr) { localStorage.setItem(LS_PRODUCTS, JSON.stringify(arr)); }
+        function loadCart() { try { return JSON.parse(localStorage.getItem(LS_CART) || '[]'); } catch (e) { return []; } }
+        function saveCart(c) { localStorage.setItem(LS_CART, JSON.stringify(c)); CART = c; updateCartUI(); }
+        function loadOrders() { try { return JSON.parse(localStorage.getItem(LS_ORDERS) || '[]'); } catch (e) { return []; } }
+        function saveOrders(o) { localStorage.setItem(LS_ORDERS, JSON.stringify(o)); ORDERS = o; updateAnalytics(); }
+
+        function showModal(html) {
+            const modals = document.getElementById('modals');
+            const id = uid();
+            const wrapper = document.createElement('div');
+            wrapper.className = 'modal-backdrop';
+            wrapper.id = id;
+            wrapper.innerHTML = '<div class="modal">' + html + '</div>';
+            wrapper.addEventListener('click', (e) => { if (e.target === wrapper) closeModal(id); });
+            modals.appendChild(wrapper);
+            return id;
+        }
+        function closeModal(id) { const el = document.getElementById(id); if (el) el.remove(); }
+        function closeAllModals() { document.getElementById('modals').innerHTML = ''; }
+
+        function renderCategories() {
+            const cats = Array.from(new Set(PRODUCTS.map(p => p.category))).sort();
+            const sel = document.getElementById('categoryFilter');
+            sel.innerHTML = '<option value="">Hammasi</option>';
+            for (const c of cats) { const opt = document.createElement('option'); opt.value = c; opt.textContent = c; sel.appendChild(opt); }
+        }
+
+        function renderProducts() {
+            const q = document.getElementById('searchInput').value.trim().toLowerCase();
+            const cat = document.getElementById('categoryFilter').value;
+            const sort = document.getElementById('sortSelect').value;
+
+            let list = PRODUCTS.filter(p => (p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)) && (cat ? p.category === cat : true));
+            if (sort === 'price_asc') list.sort((a, b) => a.price - b.price);
+            if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+            if (sort === 'featured') list.sort((a, b) => b.stock - a.stock);
+
+            const total = list.length;
+            const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+            if (PAGE > pages) PAGE = pages;
+            const start = (PAGE - 1) * PAGE_SIZE;
+            const pageList = list.slice(start, start + PAGE_SIZE);
+
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            for (const p of pageList) {
+                const div = document.createElement('div');
+                div.className = 'card';
+                div.innerHTML = `
+          <div class="thumb">${escapeHtml(p.title.slice(0, 2).toUpperCase())}</div>
+          <div class="meta">
+            <div style="flex:1">
+              <div style="font-weight:700">${escapeHtml(p.title)}</div>
+              <div class="kv">${escapeHtml(p.category)} • stok: ${p.stock}</div>
+            </div>
+            <div style="text-align:right">
+              <div class="price">$${fmtPrice(p.price)}</div>
+              <div class="tag">ID: ${p.id.slice(-5)}</div>
+            </div>
+          </div>
+          <div style="margin-top:8px">${escapeHtml(p.description)}</div>
+          <div class="actions">
+            <button class="view input small" data-action="view" data-id="${p.id}">Ko'rish</button>
+            <button class="add button small" data-action="add" data-id="${p.id}" ${p.stock === 0 ? 'disabled' : ''}>Savatchaga</button>
+          </div>
+        `;
+                grid.appendChild(div);
+            }
+
+            document.getElementById('resultsCount').textContent = total;
+            document.getElementById('pageInfo').textContent = `${PAGE} / ${pages}`;
+            renderCartCount();
+        }
+
+        /* ======= Product Modal & Cart ======= */
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+            const action = btn.dataset.action;
+            if (action === 'add') addToCart(btn.dataset.id, 1);
+            if (action === 'view') openProductModal(btn.dataset.id);
+        });
+
+        function openProductModal(id) {
+            const p = PRODUCTS.find(x => x.id === id);
+            if (!p) return alert('Mahsulot topilmadi');
+            const html = `
+        <div style="display:flex;gap:12px">
+          <div style="width:240px"><div class="thumb" style="height:220px">${escapeHtml(p.title.slice(0, 2).toUpperCase())}</div></div>
+          <div style="flex:1">
+            <h3 style="margin:0">${escapeHtml(p.title)}</h3>
+            <div class="kv">Kategoriya: ${escapeHtml(p.category)} • Stock: ${p.stock}</div>
+            <div style="margin-top:8px">${escapeHtml(p.description)}</div>
+            <div style="margin-top:12px;font-size:18px;font-weight:700">$${fmtPrice(p.price)}</div>
+            <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+              <input id="modalQty" type="number" min="1" value="1" class="input small" style="width:80px" />
+              <button id="modalAdd" class="button small">Savatchaga qo‘shish</button>
+              <button id="modalBuy" class="input small">Hozir sotib olish</button>
+            </div>
+          </div>
+        </div>
+      `;
+            const idm = showModal(html);
+            document.getElementById('modalAdd').addEventListener('click', () => {
+                const q = parseInt(document.getElementById('modalQty').value) || 1;
+                addToCart(p.id, q);
+                closeModal(idm);
+            });
+            document.getElementById('modalBuy').addEventListener('click', () => {
+                const q = parseInt(document.getElementById('modalQty').value) || 1;
+                addToCart(p.id, q);
+                closeModal(idm);
+                openCheckoutModal();
+            });
+        }
+
+        function addToCart(productId, qty = 1) {
+            const prod = PRODUCTS.find(p => p.id === productId);
+            if (!prod) { alert('Mahsulot topilmadi'); return; }
+            const existing = CART.find(i => i.productId === productId);
+            if (existing) { existing.qty += qty; }
+            else { CART.push({ productId, qty }); }
+            saveCart(CART);
+            renderProducts();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cartList');
+            list.innerHTML = '';
+            if (CART.length === 0) { list.innerHTML = '<div class="kv">Savatcha bo‘sh</div>'; document.getElementById('cartSummary').textContent = '0 mahsulot'; renderCartCount(); return; }
+            let totalQty = 0, totalPrice = 0;
+            for (const item of CART) {
+                const p = PRODUCTS.find(x => x.id === item.productId);
+                if (!p) continue;
+                totalQty += item.qty;
+                totalPrice += p.price * item.qty;
+                const node = document.createElement('div');
+                node.className = 'cart-item';
+                node.innerHTML = `<div style="flex:1"><div style="font-weight:700">${escapeHtml(p.title)}</div><div class="kv">${item.qty} x $${fmtPrice(p.price)}</div></div>
+          <div class="cart-actions" style="display:flex;flex-direction:column;gap:6px">
+            <button data-action="inc" data-id="${p.id}" class="input small">+</button>
+            <button data-action="dec" data-id="${p.id}" class="input small">-</button>
+            <button data-action="remove" data-id="${p.id}" class="input small">×</button>
+          </div>`;
+                list.appendChild(node);
+            }
+            document.getElementById('cartSummary').textContent = `${totalQty} mahsulot — $${fmtPrice(totalPrice)}`;
+            renderCartCount();
+        }
+
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn || !btn.dataset.action) return;
+            const id = btn.dataset.id;
+            if (btn.dataset.action === 'inc') { const it = CART.find(i => i.productId === id); if (it) { it.qty++; saveCart(CART); } }
+            if (btn.dataset.action === 'dec') { const it = CART.find(i => i.productId === id); if (it) { it.qty = Math.max(0, it.qty - 1); if (it.qty === 0) CART = CART.filter(x => x.productId !== id); saveCart(CART); } }
+            if (btn.dataset.action === 'remove') { CART = CART.filter(x => x.productId !== id); saveCart(CART); }
+        });
+
+        document.getElementById('clearCart').addEventListener('click', () => { if (confirm('Savatchani tozalaysizmi?')) { CART = []; saveCart(CART); } });
+
+        function renderCartCount() { const total = CART.reduce((s, i) => s + i.qty, 0); document.getElementById('cartBtn').textContent = `Savatcha (${total})`; }
+
+        /* ======= Checkout Simulation ======= */
+        document.getElementById('checkoutBtn').addEventListener('click', openCheckoutModal);
+        document.getElementById('cartBtn').addEventListener('click', openCheckoutModal);
+
+        function openCheckoutModal() {
+            if (CART.length === 0) return alert('Savatcha bo‘sh');
+            let itemsHtml = ''; let subtotal = 0;
+            for (const it of CART) { const p = PRODUCTS.find(x => x.id === it.productId); itemsHtml += `<div style="display:flex;justify-content:space-between"><div>${escapeHtml(p.title)} × ${it.qty}</div><div>$${fmtPrice(p.price * it.qty)}</div></div>`; subtotal += p.price * it.qty; }
+            const html = `
+        <h3>Checkout</h3>
+        <div style="margin-top:8px">${itemsHtml}</div>
+        <div style="margin-top:12px;font-weight:700">Jami: $${fmtPrice(subtotal)}</div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <input id="custName" class="input" placeholder="Ismingiz" />
+          <input id="custEmail" class="input" placeholder="Email" />
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+          <button id="fakePay" class="button small">To‘lovni tasdiqlash (demo)</button>
+          <button id="cancelPay" class="input small">Bekor qilish</button>
+        </div>`;
+            const idm = showModal(html);
+            document.getElementById('cancelPay').addEventListener('click', () => closeModal(idm));
+            document.getElementById('fakePay').addEventListener('click', () => {
+                const name = document.getElementById('custName').value || 'Anon';
+                const email = document.getElementById('custEmail').value || 'no@email';
+                const order = { id: uid(), createdAt: new Date().toISOString(), customer: { name, email }, items: CART.map(it => ({ ...it })), total: subtotal, status: 'paid' };
+                ORDERS.push(order); saveOrders(ORDERS);
+                // reduce inventory
+                for (const it of CART) { const p = PRODUCTS.find(x => x.id === it.productId); if (p) p.stock = Math.max(0, p.stock - it.qty); }
+                saveProducts(PRODUCTS);
+                CART = []; saveCart(CART);
+                renderProducts();
+                closeModal(idm);
+                alert('To‘lov muvaffaqiyatli (demo). Buyurtma ID: ' + order.id);
+            });
+        }
+
+        /* ======= Admin Panel (demo) ======= */
+        let ADMIN_MODE = false;
+        document.getElementById('adminBtn').addEventListener('click', () => {
+            if (!ADMIN_MODE) {
+                const pwd = prompt('Admin parolni kiriting (demo):');
+                if (!pwd) return;
+                if (pwd !== 'admin123') { return alert('Noto‘g‘ri parol'); }
+                ADMIN_MODE = true; document.getElementById('adminBtn').textContent = 'Admin (chiqish)'; document.getElementById('adminBtn').classList.add('admin-badge');
+                openAdminPanel();
+            } else {
+                ADMIN_MODE = false; document.getElementById('adminBtn').textContent = 'Admin'; document.getElementById('adminBtn').classList.remove('admin-badge');
+                closeAllModals();
+            }
+        });
+
+        function openAdminPanel() {
+            const html = `
+        <h3>Admin Panel</h3>
+        <div style="display:flex;gap:12px">
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong>Mahsulotlar</strong>
+              <button id="addProd" class="button small">Yangi qo'shish</button>
+            </div>
+            <table class="table" style="margin-top:8px">
+              <thead><tr><th>Title</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+              <tbody id="adminProdBody"></tbody>
+            </table>
+          </div>
+          <div style="width:320px">
+            <strong>Buyurtmalar</strong>
+            <div id="adminOrders" style="margin-top:8px"></div>
+          </div>
+        </div>`;
+            const idm = showModal(html);
+            renderAdminProducts();
+            renderAdminOrders();
+            document.getElementById('addProd').addEventListener('click', () => openProductEditor());
+        }
+
+        function renderAdminProducts() {
+            const tbody = document.getElementById('adminProdBody');
+            tbody.innerHTML = '';
+            for (const p of PRODUCTS) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${escapeHtml(p.title)}</td><td>${escapeHtml(p.category)}</td><td>$${fmtPrice(p.price)}</td><td>${p.stock}</td>
+          <td>
+            <button data-action="edit" data-id="${p.id}" class="input small">Tahrirlash</button>
+            <button data-action="del" data-id="${p.id}" class="input small">O'chirish</button>
+          </td>`;
+                tbody.appendChild(tr);
+            }
+            tbody.querySelectorAll('button').forEach(b => {
+                b.addEventListener('click', () => {
+                    const act = b.dataset.action; const id = b.dataset.id;
+                    if (act === 'edit') openProductEditor(id);
+                    if (act === 'del') { if (confirm('Haqiqatan o‘chirasizmi?')) { PRODUCTS = PRODUCTS.filter(x => x.id !== id); saveProducts(PRODUCTS); renderAdminProducts(); renderProducts(); } }
+                });
+            });
+        }
+
+        function openProductEditor(id) {
+            const p = PRODUCTS.find(x => x.id === id) || { id: uid(), title: '', category: '', price: 0, description: '', stock: 0, images: [] };
+            const html = `
+        <h3>Mahsulot ${id ? '(tahrirlash)' : '(yangi)'}</h3>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <input id="prodTitle" class="input" placeholder="Nomi" value="${escapeHtml(p.title)}" />
+          <input id="prodCategory" class="input" placeholder="Kategoriya" value="${escapeHtml(p.category)}" />
+          <input id="prodPrice" class="input" placeholder="Narx" value="${p.price}" type="number" />
+          <input id="prodStock" class="input" placeholder="Stock" value="${p.stock}" type="number" />
+          <textarea id="prodDesc" class="input" placeholder="Tavsif">${escapeHtml(p.description)}</textarea>
+          <div style="display:flex;justify-content:flex-end;gap:8px">
+            <button id="saveProd" class="button small">Saqlash</button>
+            <button id="cancelProd" class="input small">Bekor</button>
+          </div>
+        </div>`;
+            const idm = showModal(html);
+            document.getElementById('cancelProd').addEventListener('click', () => closeModal(idm));
+            document.getElementById('saveProd').addEventListener('click', () => {
+                const title = document.getElementById('prodTitle').value.trim();
+                const category = document.getElementById('prodCategory').value.trim() || 'uncategorized';
+                const price = parseFloat(document.getElementById('prodPrice').value) || 0;
+                const stock = parseInt(document.getElementById('prodStock').value) || 0;
+                const desc = document.getElementById('prodDesc').value;
+                const prodObj = { id: p.id, slug: slugify(title), title, category, price, description: desc, stock, images: p.images || [] };
+                const exists = PRODUCTS.find(x => x.id === p.id);
+                if (exists) { PRODUCTS = PRODUCTS.map(x => x.id === p.id ? prodObj : x); } else { PRODUCTS.unshift(prodObj); }
+                saveProducts(PRODUCTS);
+                renderAdminProducts(); renderProducts(); renderCategories();
+                closeModal(idm);
+            });
+        }
+
+        function renderAdminOrders() {
+            const node = document.getElementById('adminOrders');
+            node.innerHTML = '';
+            if (ORDERS.length === 0) node.innerHTML = '<div class="kv">Buyurtma yo‘q</div>';
+            for (const o of ORDERS.slice().reverse()) {
+                const div = document.createElement('div');
+                div.style.borderBottom = '1px solid rgba(0,0,0,0.04)'; div.style.padding = '8px 0';
+                div.innerHTML = `<div style="display:flex;justify-content:space-between"><div><strong>${escapeHtml(o.customer.name)}</strong><div class="kv">${escapeHtml(o.customer.email)}</div></div><div class="kv">$${fmtPrice(o.total)}</div></div>
+          <div class="kv">ID: ${o.id} • ${new Date(o.createdAt).toLocaleString()}</div>`;
+                node.appendChild(div);
+            }
+        }
+
+        /* ======= Orders & Analytics ======= */
+        function updateAnalytics() {
+            document.getElementById('ordersCount').textContent = ORDERS.length;
+            const revenue = ORDERS.reduce((s, o) => s + Number(o.total || 0), 0);
+            document.getElementById('totalRevenue').textContent = fmtPrice(revenue);
+            const conv = ORDERS.length && PRODUCTS.length ? Math.min(99, Math.round((ORDERS.length / Math.max(1, PRODUCTS.length)) * 10)) : 0;
+            document.getElementById('convRate').textContent = conv;
+        }
+
+        document.getElementById('exportBtn').addEventListener('click', () => {
+            const payload = { products: PRODUCTS, cart: CART, orders: ORDERS };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'marketpro_demo_export.json'; a.click(); URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('resetDemo').addEventListener('click', () => {
+            if (!confirm('Demo parametrlarini tiklaysizmi? Barcha mahalliy maʼlumotlar o‘chadi.')) return;
+            localStorage.removeItem(LS_PRODUCTS); localStorage.removeItem(LS_CART); localStorage.removeItem(LS_ORDERS);
+            PRODUCTS = loadProducts(); CART = loadCart(); ORDERS = loadOrders();
+            renderCategories(); renderProducts(); updateAnalytics(); updateCartUI();
+        });
+
+        /* ======= Misc Utils & Event bind ======= */
+        function slugify(s) { return s.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9\-]/g, '').slice(0, 80); }
+        function escapeHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+        document.getElementById('prevPage').addEventListener('click', () => { if (PAGE > 1) PAGE--; renderProducts(); });
+        document.getElementById('nextPage').addEventListener('click', () => { PAGE++; renderProducts(); });
+
+        document.getElementById('searchInput').addEventListener('input', () => { PAGE = 1; renderProducts(); });
+        document.getElementById('categoryFilter').addEventListener('change', () => { PAGE = 1; renderProducts(); });
+        document.getElementById('sortSelect').addEventListener('change', () => { PAGE = 1; renderProducts(); });
+
+        document.getElementById('clearCart').addEventListener('click', () => { if (confirm('Savatchani tozalaysizmi?')) { CART = []; saveCart(CART); } });
+
+        /* ======= Theme toggle (Light / Dark) ======= */
+        const themeToggle = document.getElementById('themeToggle');
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem(LS_THEME, theme);
+            themeToggle.textContent = theme === 'dark' ? 'Light' : 'Dark';
+        }
+        themeToggle.addEventListener('click', () => {
+            const current = localStorage.getItem(LS_THEME) || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+
+        /* ======= Persisted Storage functions ======= */
+        function loadCart() { try { return JSON.parse(localStorage.getItem(LS_CART) || '[]'); } catch (e) { return []; } }
+        function loadOrders() { try { return JSON.parse(localStorage.getItem(LS_ORDERS) || '[]'); } catch (e) { return []; } }
+
+        /* ======= INIT ======= */
+        function init() {
+            PRODUCTS = loadProducts();
+            CART = loadCart();
+            ORDERS = loadOrders();
+            // theme
+            const savedTheme = localStorage.getItem(LS_THEME) || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            applyTheme(savedTheme);
+            renderCategories(); renderProducts(); updateCartUI(); updateAnalytics();
+        }
+        init();
+
+        /* ======= Small helpers ======= */
+        function saveCartLocal(c) { localStorage.setItem(LS_CART, JSON.stringify(c)); CART = c; updateCartUI(); }
+        function saveOrdersLocal(o) { localStorage.setItem(LS_ORDERS, JSON.stringify(o)); ORDERS = o; updateAnalytics(); }
+        // unify the save calls used above
+        function saveCart(c) { saveCartLocal(c); }
+        function saveOrders(o) { saveOrdersLocal(o); }
+
+        // expose for debugging
+        window._mp = { PRODUCTS, CART, ORDERS, saveProducts: () => saveProducts(PRODUCTS), saveCart, saveOrders };
+
+        // escape key closes last modal
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const mod = document.querySelector('.modal-backdrop'); if (mod) mod.remove(); } });
+
+    </script>
+</body>
+
+</html>
